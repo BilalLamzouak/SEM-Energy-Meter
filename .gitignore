@@ -1,0 +1,33 @@
+# Secrets & personal configuration (NEVER commit)
+esp32_sem_firebase/secrets.h
+**/secrets.h
+android_app/app/google-services.json
+**/google-services.json
+*.jks
+*.keystore
+*.env
+
+# Compiled binaries & archives
+*.apk
+*.aab
+*.zip
+*.bin
+*.elf
+
+# Android / Gradle build & local IDE files
+android_app/local.properties
+**/local.properties
+android_app/.gradle/
+android_app/.idea/
+android_app/.kotlin/
+android_app/build/
+android_app/app/build/
+**/.gradle/
+**/.idea/
+**/.kotlin/
+**/build/
+
+# OS / temporary files
+.DS_Store
+Thumbs.db
+*.log

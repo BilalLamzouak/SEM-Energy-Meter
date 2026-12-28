@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Modèle de règles Cloud Firestore pour SEM Energy Meter.
+// Adaptez les permissions selon vos besoins de sécurité en production.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /meters/{meterId} {
+      allow read, create, update: if signedIn();
+      allow delete: if false;
+
+      match /readings/{readingId} {
+        allow read, create, update: if signedIn();
+        allow delete: if false;
+      }
+    }
+  }
+}
